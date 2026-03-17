@@ -1,0 +1,315 @@
+/* VideoCard.css - с элементами управления */
+
+.video-card {
+  border: 1px solid var(--border-faint, #333333);
+  background: var(--bg-surface, #000000);
+  padding: 1.5rem;
+  transition: all 0.4s var(--ease-cinematic, cubic-bezier(0.2, 0.8, 0.2, 1));
+  width: 100%;
+  position: relative;
+  overflow: hidden;
+}
+
+.video-card.hovered {
+  border-color: var(--text-main, #ffffff);
+  transform: translateY(-8px);
+  box-shadow: 0 25px 40px rgba(0, 0, 0, 0.6);
+}
+
+.video-player {
+  aspect-ratio: 16/9;
+  background: #000;
+  position: relative;
+  margin-bottom: 2rem;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  overflow: hidden;
+  cursor: pointer;
+  border-radius: 8px;
+}
+
+.video-player video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  background: #000;
+}
+
+/* Кнопка Play (большая) */
+.play-btn {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) scale(0.8);
+  width: 90px;
+  height: 90px;
+  border: 2px solid var(--text-dim, #888888);
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: rgba(0, 0, 0, 0.7);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  cursor: pointer;
+  transition: all 0.4s var(--ease-cinematic);
+  z-index: 2;
+  opacity: 1;
+  visibility: visible;
+}
+
+.play-icon {
+  width: 0;
+  height: 0;
+  border-top: 12px solid transparent;
+  border-bottom: 12px solid transparent;
+  border-left: 20px solid var(--text-dim, #888888);
+  margin-left: 8px;
+  transition: all 0.3s ease;
+}
+
+.video-card.hovered .play-btn {
+  background: rgba(255, 255, 255, 0.2);
+  border-color: var(--text-main);
+  transform: translate(-50%, -50%) scale(1);
+}
+
+.video-card.hovered .play-btn:hover {
+  background: var(--text-main, #ffffff);
+  border-color: var(--text-main, #ffffff);
+  transform: translate(-50%, -50%) scale(1.15);
+  box-shadow: 0 0 40px rgba(255, 255, 255, 0.4);
+}
+
+.video-card.hovered .play-btn:hover .play-icon {
+  border-left-color: var(--bg-void, #000000);
+}
+
+/* Затемнение при наведении */
+.video-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(0,0,0,0.9), transparent 70%);
+  display: flex;
+  align-items: flex-end;
+  padding: 2rem;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.video-overlay .meta-text {
+  color: var(--text-main, #ffffff);
+  font-size: 0.8rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  opacity: 0.8;
+}
+
+/* Элементы управления видео */
+.video-controls {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: linear-gradient(to top, rgba(0,0,0,0.8), transparent);
+  padding: 1rem;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  z-index: 3;
+}
+
+.video-card:hover .video-controls {
+  opacity: 1;
+}
+
+.control-btn {
+  background: rgba(255, 255, 255, 0.2);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  color: white;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  font-size: 1rem;
+  transition: all 0.3s ease;
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+}
+
+.control-btn:hover {
+  background: rgba(255, 255, 255, 0.3);
+  border-color: white;
+  transform: scale(1.1);
+}
+
+.play-pause.playing {
+  background: rgba(255, 255, 255, 0.3);
+}
+
+.progress-bar {
+  flex: 1;
+  height: 4px;
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 2px;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  background: var(--text-main, #ffffff);
+  border-radius: 2px;
+  transition: width 0.1s linear;
+}
+
+.fullscreen {
+  font-size: 1.2rem;
+}
+
+/* Информация о видео */
+.video-info {
+  padding: 0.75rem 0;
+}
+
+.video-info h3 {
+  font-size: 1.6rem;
+  margin-bottom: 0.75rem;
+  color: var(--text-main, #ffffff);
+  font-family: var(--font-display, 'Cinzel Decorative', serif);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+
+.video-description {
+  font-size: 1rem;
+  color: var(--text-dim, #888888);
+  line-height: 1.7;
+  font-family: var(--font-body, 'Inter', sans-serif);
+  font-weight: 300;
+  margin-bottom: 0.75rem;
+}
+
+.video-meta {
+  font-size: 0.75rem;
+  color: var(--text-dim, #666666);
+  letter-spacing: 0.15em;
+}
+
+/* Адаптивность */
+@media (max-width: 1200px) {
+  .video-card {
+    padding: 1.25rem;
+  }
+  
+  .play-btn {
+    width: 80px;
+    height: 80px;
+  }
+  
+  .play-icon {
+    border-top: 10px solid transparent;
+    border-bottom: 10px solid transparent;
+    border-left: 16px solid var(--text-dim);
+    margin-left: 6px;
+  }
+  
+  .video-info h3 {
+    font-size: 1.4rem;
+  }
+  
+  .video-description {
+    font-size: 0.95rem;
+  }
+  
+  .video-overlay {
+    padding: 1.5rem;
+  }
+}
+
+@media (max-width: 992px) {
+  .video-card {
+    max-width: 600px;
+    margin: 0 auto;
+    width: 100%;
+    padding: 1.5rem;
+  }
+  
+  .video-info h3 {
+    font-size: 1.5rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .video-card {
+    padding: 1rem;
+  }
+  
+  .play-btn {
+    width: 70px;
+    height: 70px;
+  }
+  
+  .play-icon {
+    border-top: 9px solid transparent;
+    border-bottom: 9px solid transparent;
+    border-left: 14px solid var(--text-dim);
+    margin-left: 5px;
+  }
+  
+  .video-info h3 {
+    font-size: 1.3rem;
+  }
+  
+  .video-description {
+    font-size: 0.9rem;
+  }
+  
+  .control-btn {
+    width: 32px;
+    height: 32px;
+    font-size: 0.9rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .video-card {
+    padding: 0.75rem;
+  }
+  
+  .play-btn {
+    width: 55px;
+    height: 55px;
+  }
+  
+  .play-icon {
+    border-top: 7px solid transparent;
+    border-bottom: 7px solid transparent;
+    border-left: 11px solid var(--text-dim);
+    margin-left: 4px;
+  }
+  
+  .video-info h3 {
+    font-size: 1.2rem;
+  }
+  
+  .video-description {
+    font-size: 0.85rem;
+  }
+  
+  .video-controls {
+    padding: 0.75rem;
+  }
+  
+  .control-btn {
+    width: 28px;
+    height: 28px;
+  }
+}

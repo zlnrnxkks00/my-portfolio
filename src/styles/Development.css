@@ -1,0 +1,166 @@
+/* Development.css - стиль в духе Void & Visage */
+
+.development-page {
+  min-height: 100vh;
+}
+
+/* Hero секция для разработки */
+.dev-hero .hero-content {
+  max-width: 700px;
+}
+
+.dev-hero .title-masakr {
+  background: linear-gradient(135deg, #ffffff 0%, #888888 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Секция со стеком технологий */
+.tech-section {
+  margin: 6rem 0;
+  position: relative;
+}
+
+.tech-stack-container {
+  border-top: 1px solid var(--border-faint, #333333);
+  border-bottom: 1px solid var(--border-faint, #333333);
+  padding: 4rem 0;
+  background: repeating-linear-gradient(
+    45deg,
+    transparent,
+    transparent 10px,
+    rgba(255,255,255,0.02) 10px,
+    rgba(255,255,255,0.02) 20px
+  );
+  margin-top: 3rem;
+}
+
+.tech-grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1.5rem;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 2rem;
+}
+
+.tech-item {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-family: var(--font-mono, 'Space Mono', monospace);
+  font-size: 1rem;
+  color: var(--text-dim, #888888);
+  border: 1px solid var(--border-faint, #333333);
+  padding: 0.75rem 1.5rem;
+  background: rgba(0, 0, 0, 0.5);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  transition: all 0.3s var(--ease-cinematic, cubic-bezier(0.2, 0.8, 0.2, 1));
+  cursor: default;
+  border-radius: 40px;
+  letter-spacing: 0.05em;
+}
+
+.tech-item:hover {
+  border-color: var(--text-main, #ffffff);
+  color: var(--text-main, #ffffff);
+  transform: translateY(-2px);
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.tech-icon {
+  font-size: 1.3rem;
+  filter: grayscale(50%);
+  transition: filter 0.3s ease;
+}
+
+.tech-item:hover .tech-icon {
+  filter: grayscale(0%);
+}
+
+.tech-name {
+  font-size: 0.95rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+/* Секция проектов */
+.projects-section {
+  margin: 6rem 0;
+}
+
+.projects-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 2rem;
+  margin-top: 3rem;
+}
+
+@media (max-width: 992px) {
+  .projects-grid {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+    max-width: 600px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+}
+
+@media (max-width: 768px) {
+  .tech-grid {
+    gap: 1rem;
+  }
+
+  .tech-item {
+    padding: 0.6rem 1.2rem;
+    font-size: 0.9rem;
+  }
+
+  .tech-icon {
+    font-size: 1.1rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .tech-grid {
+    gap: 0.75rem;
+  }
+
+  .tech-item {
+    padding: 0.5rem 1rem;
+    font-size: 0.8rem;
+  }
+
+  .tech-icon {
+    font-size: 1rem;
+  }
+}
+
+/* Анимация для появления элементов */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.tech-item {
+  animation: fadeInUp 0.5s var(--ease-cinematic) both;
+}
+
+.tech-item:nth-child(1) { animation-delay: 0.1s; }
+.tech-item:nth-child(2) { animation-delay: 0.15s; }
+.tech-item:nth-child(3) { animation-delay: 0.2s; }
+.tech-item:nth-child(4) { animation-delay: 0.25s; }
+.tech-item:nth-child(5) { animation-delay: 0.3s; }
+.tech-item:nth-child(6) { animation-delay: 0.35s; }
+.tech-item:nth-child(7) { animation-delay: 0.4s; }
+.tech-item:nth-child(8) { animation-delay: 0.45s; }
